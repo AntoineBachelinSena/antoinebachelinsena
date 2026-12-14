@@ -10,6 +10,7 @@
     <link rel="canonical" href="https://www.antoinebachelinsena.com/">
     <link rel="alternate" hreflang="en" href="https://www.antoinebachelinsena.com/">
     <link rel="alternate" hreflang="fr" href="https://www.antoinebachelinsena.com/fr.html">
+    <link rel="alternate" hreflang="pt" href="https://www.antoinebachelinsena.com/pt.html">
     <link rel="alternate" hreflang="x-default" href="https://www.antoinebachelinsena.com/">
 
     <!-- Favicons -->
@@ -35,6 +36,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="fr_FR">
+    <meta property="og:locale:alternate" content="pt_BR">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -122,7 +124,8 @@
       "name": "Antoine Bachelin Sena",
       "inLanguage": [
         "en",
-        "fr"
+        "fr",
+        "pt-BR"
       ],
       "publisher": {
         "@id": "https://www.antoinebachelinsena.com/#person"
@@ -939,7 +942,7 @@
         }
         .hero-proof a:hover{color:#16140f;text-decoration-color:var(--accent)}
 
-        /* Language switch (EN | FR) in the top bar */
+        /* Language switch (EN | FR | PT) in the top bar */
         .nav-right{display:flex;align-items:center;gap:1rem}
         .lang-switch{display:flex;align-items:center;gap:.6rem;font-size:.75rem;font-weight:600;letter-spacing:.12em;line-height:1}
         .lang-switch a{
@@ -951,25 +954,30 @@
         .lang-current{color:#2c2823}
         .lang-sep{width:1px;height:.9rem;background:#c9c0ae}
         .nav-cta a{white-space:nowrap}
-        /* Below 1280px the switch shows only the other language, as a compact button */
+        /* Below 1280px the switch shows only the two other languages, in one compact button */
         @media (max-width:1279px){
-            .lang-current,.lang-sep{display:none}
-            .lang-switch a{border:1px solid #c9c0ae;border-radius:.5rem;background:rgba(235,230,218,.6)}
-            .lang-switch a:hover{border-color:#a39a88}
+            .lang-current,.lang-sep-cur{display:none}
+            .lang-switch{gap:0;border:1px solid #c9c0ae;border-radius:.5rem;background:rgba(235,230,218,.6);transition:border-color .2s ease}
+            .lang-switch:hover{border-color:#a39a88}
+            .lang-switch a{min-width:2.1rem;padding:0 .25rem}
         }
-        @media (max-width:399px){
+        /* Phones: a more compact button so it fits beside the name */
+        @media (max-width:439px){
             .nav-right{gap:.5rem}
-            .lang-switch a{min-width:2.1rem;padding:0 .2rem}
+            .lang-switch{font-size:.7rem;letter-spacing:.08em}
+            .lang-switch a{min-width:1.6rem;padding:0 .15rem}
         }
         @media (max-width:379px){
             .brand-title{font-size:.98rem}
         }
-        /* Very small phones: no room in the bar, the switch moves into the menu */
+        /* Small phones: no room in the bar, the switch moves into the menu */
         .mobile-link.mobile-lang{display:none}
         .mobile-panel.open .mobile-link:nth-child(7){transition-delay:.35s}
-        @media (max-width:359px){
+        .mobile-panel.open .mobile-link:nth-child(8){transition-delay:.4s}
+        @media (max-width:373px),(min-width:380px) and (max-width:384px),(min-width:400px) and (max-width:409px){
             .nav-right .lang-switch{display:none}
             .mobile-link.mobile-lang{display:flex}
+            .mobile-panel.open{max-height:36rem}
         }
         @media (min-width:1280px){
             .nav-right{gap:1.5rem}
@@ -1091,8 +1099,10 @@
                 <div class="nav-right">
                     <div class="lang-switch">
                         <span class="lang-current" aria-current="true">EN</span>
-                        <span class="lang-sep" aria-hidden="true"></span>
+                        <span class="lang-sep lang-sep-cur" aria-hidden="true"></span>
                         <a href="/fr.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+                        <span class="lang-sep" aria-hidden="true"></span>
+                        <a href="/pt.html" hreflang="pt" lang="pt-BR" aria-label="Versão em português">PT</a>
                     </div>
 
                     <div class="nav-cta">
@@ -1118,6 +1128,7 @@
                 <a href="#about" class="mobile-link">About</a>
                 <a href="#contact" class="mobile-link">Contact</a>
                 <a href="/fr.html" hreflang="fr" lang="fr" class="mobile-link mobile-lang">Version française</a>
+                <a href="/pt.html" hreflang="pt" lang="pt-BR" class="mobile-link mobile-lang">Versão em português</a>
                 <a href="mailto:abs@antoinebachelinsena.com?subject=Enquiry" class="mobile-cta">Get in touch</a>
             </div>
         </div>
@@ -1426,6 +1437,7 @@
                     <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=13076249" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">SSRN</a>
                     <a href="https://www.institutatlantiquesud.org/" target="_blank" rel="noopener" class="hover:text-slate-300 transition-colors">Institut Atlantique Sud</a>
                     <a href="/fr.html" hreflang="fr" lang="fr" class="hover:text-slate-300 transition-colors">Version française</a>
+                    <a href="/pt.html" hreflang="pt" lang="pt-BR" class="hover:text-slate-300 transition-colors">Versão em português</a>
                 </div>
             </div>
         </div>
